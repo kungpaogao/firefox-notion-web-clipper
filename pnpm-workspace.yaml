@@ -1,0 +1,3 @@
+# pnpm makes us decide on install scripts. esbuild's only speeds up its CLI, which we don't use.
+allowBuilds:
+  esbuild: false

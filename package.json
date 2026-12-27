@@ -1,0 +1,30 @@
+{
+  "name": "firefox-notion-web-clipper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "start": "pnpm build && web-ext run --source-dir dist --firefox=firefoxdeveloperedition",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "pnpm build && web-ext lint --source-dir dist",
+    "package": "pnpm build && web-ext build --source-dir dist --overwrite-dest",
+    "check": "pnpm typecheck && pnpm test && pnpm lint"
+  },
+  "dependencies": {
+    "defuddle": "^0.19.13",
+    "mathml-to-latex": "^1.8.0"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "^143.0.1",
+    "@types/jsdom": "^30.0.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12",
+    "web-ext": "^10.10.0"
+  }
+}
