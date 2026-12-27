@@ -11,7 +11,7 @@
     "start": "pnpm build && web-ext run --source-dir dist --firefox=firefoxdeveloperedition",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "pnpm build && web-ext lint --source-dir dist",
+    "lint": "pnpm build && web-ext lint --source-dir dist --self-hosted",
     "package": "pnpm build && web-ext build --source-dir dist --overwrite-dest",
     "check": "pnpm typecheck && pnpm test && pnpm lint"
   },

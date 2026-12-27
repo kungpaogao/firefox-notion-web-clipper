@@ -58,6 +58,20 @@ pnpm check     # typecheck, tests, lint
 | `src/background.ts`, `src/lib/notion.ts` | Save to Notion, so it finishes even if the popup closes |
 | `src/lib/properties.ts` | Map page details to database properties |
 
+## Release
+
+Installed copies check `updates.json` on `main` about once a day, so don't move or rename it.
+
+1. Raise `version` in `src/manifest.json` and `package.json`, then run `pnpm package`.
+2. Upload the zip to the [Add-on Developer Hub](https://addons.mozilla.org/developers/) as a new
+   version, with the source from `git archive -o source.zip HEAD`. Download the signed `.xpi`.
+3. Attach the `.xpi` to a GitHub release tagged `v<version>`.
+4. Add the version to `updates` in `updates.json` and push:
+
+   ```json
+   { "version": "<version>", "update_link": "<address of the .xpi>" }
+   ```
+
 ## Credits
 
 Inspired by [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper).
