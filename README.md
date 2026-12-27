@@ -7,19 +7,9 @@ only to Notion's API.
 
 ## Install
 
-Requires Node, [pnpm](https://pnpm.io/installation) and Firefox 142 or later.
-
-```sh
-pnpm install
-pnpm package   # writes web-ext-artifacts/notion_clipper-0.1.0.zip
-```
-
-**Firefox Developer Edition or Nightly (stays installed):** set `xpinstall.signatures.required` to
-`false` in `about:config`, then use `about:addons` > gear menu > Install Add-on From File and pick the
-zip.
-
-**Regular Firefox (until restart):** `about:debugging#/runtime/this-firefox` > Load Temporary Add-on,
-then pick `dist/manifest.json`.
+In Firefox 142 or later, open the
+[latest release](https://github.com/kungpaogao/firefox-notion-web-clipper/releases/latest) and click the
+`.xpi` file. It is signed by Mozilla and updates itself.
 
 ## Set up
 
@@ -44,11 +34,18 @@ After adding a new database in Notion, press Refresh databases in settings.
 
 ## Develop
 
+Requires Node and [pnpm](https://pnpm.io/installation).
+
 ```sh
+pnpm install
 pnpm start     # build and open Firefox Developer Edition with the extension loaded
 pnpm dev       # rebuild on change
 pnpm check     # typecheck, tests, lint
+pnpm package   # build dist/ and zip it into web-ext-artifacts/
 ```
+
+To try a build in your own Firefox, go to `about:debugging#/runtime/this-firefox` > Load Temporary
+Add-on and pick `dist/manifest.json`. It is removed when Firefox restarts.
 
 | File | Role |
 | --- | --- |
