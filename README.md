@@ -1,5 +1,5 @@
-# firefox-notion-web-clipper
-Fix shitty ass Notion web clipper
+# Notion Clipper
+Not to be confused with the shitty ass official [Notion Web Clipper](https://www.notion.com/web-clipper). I can't log in to it after notion.so became notion.com.
 
 Saves clean, readable copies of web pages into a Notion database. Pages are parsed locally with
 [Defuddle](https://github.com/kepano/defuddle), the parser behind the Obsidian web clipper. Data goes
