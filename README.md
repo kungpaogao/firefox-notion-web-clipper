@@ -61,3 +61,7 @@ pnpm check     # typecheck, tests, lint
 ## Credits
 
 Inspired by [Obsidian Web Clipper](https://github.com/obsidianmd/obsidian-clipper).
+
+## License
+
+[MIT](LICENSE)
